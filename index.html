@@ -46,6 +46,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  perspective: 1000px;
 }
 
 .logo img {
@@ -53,19 +54,23 @@ body {
   max-height: 65px;
   object-fit: contain;
   display: block;
-  transform-origin: center;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
 }
 
 .logo img.rotating {
-  animation: logoRotation 2s ease-in-out;
+  animation: logoFlip 2s ease-in-out;
 }
 
-@keyframes logoRotation {
-  from {
-    transform: rotate(0deg);
+@keyframes logoFlip {
+  0% {
+    transform: rotateY(0deg);
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(360deg);
   }
 }
 
@@ -92,8 +97,12 @@ body {
   justify-content: center;
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at center, #302416 0%, #15100a 45%, #090806 100%);
+  background: radial-gradient(
+    ellipse at center,
+    #302416 0%,
+    #15100a 45%,
+    #090806 100%
+  );
 }
 
 .hero::before {
@@ -244,7 +253,11 @@ body {
 <header class="header">
 
   <a class="logo" href="#">
-    <img id="logoImage" src="11621.png" alt="Золотой граммофон">
+    <img
+      id="logoImage"
+      src="11621.png"
+      alt="Золотой граммофон"
+    >
   </a>
 
   <nav class="nav">
@@ -287,10 +300,10 @@ function rotateLogo() {
   }, 2100);
 }
 
-/* Первый оборот при открытии сайта */
+/* Первый запуск */
 rotateLogo();
 
-/* Следующий оборот каждые 5 секунд */
+/* Повтор каждые 5 секунд */
 setInterval(rotateLogo, 5000);
 </script>
 
