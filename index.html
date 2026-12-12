@@ -5,8 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090806">
+
 <title>Золотой граммофон</title>
-<link rel="icon" href="data:,">
+
+<!-- ФОТОГРАФИЯ ЗНАЧКА САЙТА -->
+<link rel="icon" type="image/png" href="Zolotyy_hramofon_(logo).png">
+<link rel="apple-touch-icon" href="Zolotyy_hramofon_(logo).png">
 
 <style>
 * {
@@ -290,9 +294,7 @@ const logo = document.getElementById("logoImage");
 
 function rotateLogo() {
   logo.classList.remove("rotating");
-
   void logo.offsetWidth;
-
   logo.classList.add("rotating");
 
   setTimeout(() => {
@@ -300,10 +302,7 @@ function rotateLogo() {
   }, 2100);
 }
 
-/* Первый запуск */
 rotateLogo();
-
-/* Повтор каждые 5 секунд */
 setInterval(rotateLogo, 5000);
 </script>
 
