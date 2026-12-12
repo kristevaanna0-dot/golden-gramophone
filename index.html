@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090806">
-
 <title>Золотой граммофон</title>
 <link rel="icon" href="data:,">
 
@@ -35,10 +34,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(110deg, #17130b, #090806 75%);
-  border-bottom: 1px solid #94713a;
+  background: linear-gradient(110deg, #1b160d, #090806);
+  border-bottom: 1px solid rgba(205,165,83,.65);
+  box-shadow: 0 5px 25px rgba(0,0,0,.6);
   position: relative;
   z-index: 5;
+}
+
+/* ЛОГОТИП */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 700px;
 }
 
 .logo img {
@@ -46,17 +54,47 @@ body {
   max-height: 65px;
   object-fit: contain;
   display: block;
+  transform-origin: center;
+  animation: goldenGlow 3s ease-in-out infinite;
 }
 
+/* ПОВОРОТ КАЖДЫЕ 60 СЕКУНД */
+.logo.spin img {
+  animation:
+    goldenSpin 2s ease-in-out,
+    goldenGlow 3s ease-in-out infinite;
+}
+
+@keyframes goldenSpin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+@keyframes goldenGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(218,177,91,.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 13px rgba(218,177,91,.8));
+  }
+}
+
+/* МЕНЮ */
 .nav a {
   color: #d9bd80;
   text-decoration: none;
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
+  transition: .3s;
 }
 
-/* СЦЕНА */
+.nav a:hover {
+  color: #fff;
+  text-shadow: 0 0 12px #d9ad53;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
 .hero {
   min-height: calc(100svh - 140px);
   padding: 24px 4%;
@@ -69,7 +107,6 @@ body {
     radial-gradient(ellipse at center, #302416 0%, #15100a 45%, #090806 100%);
 }
 
-/* ЗОЛОТОЕ СВЕЧЕНИЕ */
 .hero::before {
   content: "";
   position: absolute;
@@ -77,7 +114,7 @@ body {
   z-index: -1;
   background: radial-gradient(
     ellipse at center,
-    rgba(196, 151, 70, .18),
+    rgba(196,151,70,.18),
     transparent 68%
   );
 }
@@ -91,17 +128,17 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(220, 182, 107, .8);
+  border: 1px solid rgba(220,182,107,.8);
   border-radius: 5px;
   background: rgba(0,0,0,.3);
   box-shadow:
-    0 0 20px rgba(202, 158, 77, .22),
-    0 0 65px rgba(202, 158, 77, .12),
+    0 0 20px rgba(202,158,77,.22),
+    0 0 65px rgba(202,158,77,.12),
     0 20px 65px rgba(0,0,0,.7);
   overflow: hidden;
+  animation: photoAppear 1.2s ease both;
 }
 
-/* ФОТО */
 .photo-frame img {
   display: block;
   width: 100%;
@@ -111,19 +148,30 @@ body {
   border-radius: 2px;
 }
 
+@keyframes photoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ПОДВАЛ */
 .footer {
   min-height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid rgba(190, 148, 67, .5);
+  border-top: 1px solid rgba(190,148,67,.5);
   color: #b99a5b;
   font-size: 10px;
   letter-spacing: 4px;
 }
 
-/* ВЕРТИКАЛЬНЫЙ ТЕЛЕФОН */
+/* ВЕРТИКАЛЬНЫЙ ЭКРАН */
 @media (orientation: portrait) {
   .header {
     min-height: 78px;
@@ -153,7 +201,7 @@ body {
   }
 }
 
-/* ГОРИЗОНТАЛЬНЫЙ ТЕЛЕФОН */
+/* ГОРИЗОНТАЛЬНЫЙ ЭКРАН */
 @media (orientation: landscape) and (max-height: 600px) {
   .header {
     min-height: 55px;
@@ -184,8 +232,6 @@ body {
   }
 
   .photo-frame img {
-    width: 100%;
-    height: 100%;
     object-fit: contain;
     object-position: center;
   }
@@ -195,13 +241,19 @@ body {
     font-size: 8px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame {
+    animation: none;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header class="header">
-  <a class="logo" href="#">
+  <a class="logo" id="logo" href="#">
     <img src="11621.png" alt="Золотой граммофон">
   </a>
 
@@ -224,6 +276,26 @@ body {
 <footer class="footer">
   ЗОЛОТОЙ ГРАММОФОН
 </footer>
+
+<script>
+const logo = document.getElementById("logo");
+
+function rotateLogo() {
+  logo.classList.remove("spin");
+
+  // Перезапускаем анимацию
+  void logo.offsetWidth;
+
+  logo.classList.add("spin");
+
+  setTimeout(() => {
+    logo.classList.remove("spin");
+  }, 2200);
+}
+
+// Первый поворот через минуту
+setInterval(rotateLogo, 60000);
+</script>
 
 </body>
 </html>
