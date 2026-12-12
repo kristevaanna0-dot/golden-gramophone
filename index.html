@@ -55,27 +55,18 @@ body {
   object-fit: contain;
   display: block;
   transform-origin: center;
-  animation: goldenGlow 3s ease-in-out infinite;
 }
 
-/* ПОВОРОТ КАЖДЫЕ 60 СЕКУНД */
 .logo.spin img {
-  animation:
-    goldenSpin 2s ease-in-out,
-    goldenGlow 3s ease-in-out infinite;
+  animation: goldenSpin 2s ease-in-out;
 }
 
 @keyframes goldenSpin {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
-
-@keyframes goldenGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 3px rgba(218,177,91,.25));
+  from {
+    transform: rotateY(0deg);
   }
-  50% {
-    filter: drop-shadow(0 0 13px rgba(218,177,91,.8));
+  to {
+    transform: rotateY(360deg);
   }
 }
 
@@ -91,7 +82,6 @@ body {
 
 .nav a:hover {
   color: #fff;
-  text-shadow: 0 0 12px #d9ad53;
 }
 
 /* ГЛАВНЫЙ ЭКРАН */
@@ -282,10 +272,7 @@ const logo = document.getElementById("logo");
 
 function rotateLogo() {
   logo.classList.remove("spin");
-
-  // Перезапускаем анимацию
   void logo.offsetWidth;
-
   logo.classList.add("spin");
 
   setTimeout(() => {
@@ -293,7 +280,6 @@ function rotateLogo() {
   }, 2200);
 }
 
-// Первый поворот через минуту
 setInterval(rotateLogo, 60000);
 </script>
 
