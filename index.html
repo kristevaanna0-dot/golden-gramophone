@@ -4,225 +4,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Золотой граммофон — Музыкальная премия</title>
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#080808">
+<title>Золотой граммофон</title>
 
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}
-
-header{
-height:86px;padding:0 6%;display:flex;align-items:center;
-justify-content:space-between;background:#080808;
-border-bottom:1px solid #292117;position:sticky;top:0;z-index:10
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.logo img{width:190px;max-height:65px;object-fit:contain}
-nav{display:flex;gap:25px;align-items:center;font-size:13px;text-transform:uppercase}
-nav a:hover{color:#d9b36b}
-
-.hero{
-min-height:590px;
-display:flex;
-align-items:center;
-padding:70px 8%;
-background:
-linear-gradient(90deg,#080808 0%,#08080899 40%,#08080822 100%),
-url('IMG_20261212_115100_472.jpg') center center/cover no-repeat;
+html {
+  scroll-behavior: smooth;
 }
 
-.hero-content{max-width:650px}
-.gold{color:#d9b36b}
-.eyebrow{letter-spacing:5px;font-size:12px;color:#d9b36b}
-h1{font-size:clamp(48px,8vw,94px);line-height:.98;margin:24px 0;font-weight:900}
-.hero p{color:#ddd;font-size:18px;line-height:1.6}
-
-.btn{
-display:inline-block;padding:16px 30px;background:#c6a15e;
-color:#080808;font-weight:bold;font-size:12px;
-letter-spacing:2px;margin-top:20px
-}
-.btn:hover{background:#f1d69a}
-
-section{padding:75px 7%}
-.section-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
-h2{font-size:32px;margin:0;color:#e4c17d}
-.more{font-size:12px;color:#d9b36b;text-transform:uppercase}
-
-.event{background:#111;display:grid;grid-template-columns:1.1fr 1fr;min-height:350px}
-.event img{width:100%;height:100%;min-height:300px;object-fit:cover}
-.event-info{padding:45px;align-self:center}
-.event-info h3{font-size:32px;margin:12px 0}
-.event-info p{color:#aaa;line-height:1.7}
-
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:#151515;overflow:hidden;border:1px solid #28231a}
-.card img{width:100%;height:235px;object-fit:cover;display:block}
-.card-body{padding:20px}
-.card h3{font-size:19px;margin:0 0 12px;color:#e2c17e}
-.card p{color:#999;font-size:14px;line-height:1.6}
-
-.news-card img{height:210px}
-.news-card .date{font-size:11px;color:#b99b61;letter-spacing:2px}
-
-.about{background:#111}
-.about p{max-width:850px;color:#bbb;line-height:1.9;font-size:16px}
-
-.gallery img{height:260px}
-.video{background:#111;text-align:center}
-.video-box{
-max-width:850px;margin:auto;aspect-ratio:16/9;
-background:linear-gradient(#0006,#0009),
-url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200') center/cover;
-display:grid;place-items:center
-}
-.play{
-width:75px;height:75px;border:2px solid #d9b36b;
-border-radius:50%;display:grid;place-items:center;
-color:#d9b36b;font-size:28px
+body {
+  background: #080808;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-footer{padding:45px 7%;background:#050505;border-top:1px solid #302719}
-.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-footer p{color:#777;font-size:12px;line-height:1.8}
-.footer-logo img{width:170px;max-height:65px;object-fit:contain}
-
-@media(max-width:800px){
-header{height:72px;padding:0 5%}
-.logo img{width:145px}
-nav{gap:12px;font-size:10px}
-.hero{min-height:510px;padding:55px 6%}
-.cards{grid-template-columns:repeat(2,1fr)}
-.event{grid-template-columns:1fr}
-.event img{height:240px;min-height:0}
+/* ШАПКА */
+.header {
+  width: 100%;
+  min-height: 90px;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #090909;
+  border-bottom: 1px solid #92702c;
 }
 
-@media(max-width:540px){
-header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 5%}
-nav{width:100%;overflow-x:auto;padding:13px 0;gap:20px}
-nav a{white-space:nowrap}
-.hero{min-height:480px;padding:45px 6%;background-position:center}
-.hero p{font-size:15px}
-section{padding:48px 5%}
-.cards{grid-template-columns:1fr}
-.card img{height:230px}
-h2{font-size:27px}
-.event-info{padding:27px}
-.section-top{gap:15px}
+.logo img {
+  display: block;
+  width: 175px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+nav a {
+  color: #d8c18a;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .25s;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+/* ГЛАВНОЕ ФОТО */
+.main-photo {
+  width: 100%;
+  min-height: calc(100vh - 90px);
+  padding: 25px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, #242018 0%, #080808 75%);
+}
+
+.main-photo img {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 140px);
+  min-height: 350px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* НИЖНЯЯ ПОЛОСА */
+.footer {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  border-top: 1px solid #92702c;
+  color: #a58a50;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* ТЕЛЕФОН */
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    padding: 15px 12px;
+    gap: 15px;
+  }
+
+  .logo img {
+    width: 145px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  nav a {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .main-photo {
+    min-height: calc(100vh - 125px);
+    padding: 12px 5px;
+  }
+
+  .main-photo img {
+    height: calc(100vh - 155px);
+    min-height: 300px;
+    width: 100%;
+    object-fit: contain;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<a class="logo" href="#home">
-<img src="11621.png" alt="Золотой граммофон">
-</a>
+<header class="header">
+  <a class="logo" href="#">
+    <img src="11621.png" alt="Золотой граммофон">
+  </a>
 
-<nav>
-<a href="#home">Главная</a>
-<a href="#premium">О премии</a>
-<a href="#artists">Артисты</a>
-<a href="#news">Новости</a>
-<a href="#gallery">Фото</a>
-<a href="#video">Видео</a>
-</nav>
+  <nav>
+    <a href="#photo">Главная</a>
+    <a href="#photo">Фото</a>
+  </nav>
 </header>
 
 <main>
-
-<div class="hero" id="home">
-<div class="hero-content">
-<div class="eyebrow">РУССКОЕ МУЗЫКАЛЬНОЕ НАСЛЕДИЕ</div>
-<h1>ЗОЛОТОЙ<br><span class="gold">ГРАММОФОН</span></h1>
-<p>Музыка, которая объединяет поколения. Главные события, любимые артисты и самые яркие выступления.</p>
-<a class="btn" href="#premium">О ПРЕМИИ</a>
-</div>
-</div>
-
-<section id="premium" class="about">
-<div class="section-top"><h2>О премии</h2></div>
-<p>«Золотой граммофон» — музыкальная премия, посвящённая популярным песням и артистам. На этой странице собраны материалы о премии, исполнителях, музыкальных событиях и церемониях.</p>
-</section>
-
-<section id="artists">
-<div class="section-top">
-<h2>Артисты</h2>
-<a class="more" href="#artists">Все артисты →</a>
-</div>
-
-<div class="cards">
-<article class="card">
-<img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700" alt="">
-<div class="card-body"><h3>Исполнители</h3><p>Звёзды российской эстрады и популярной музыки.</p></div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700" alt="">
-<div class="card-body"><h3>Музыкальная сцена</h3><p>Яркие концерты и выступления артистов.</p></div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700" alt="">
-<div class="card-body"><h3>Звёздные гости</h3><p>Музыканты, которые создают историю.</p></div>
-</article>
-</div>
-</section>
-
-<section id="news" class="about">
-<div class="section-top">
-<h2>Новости</h2>
-<a class="more" href="#news">Все новости →</a>
-</div>
-
-<div class="cards">
-<article class="card news-card">
-<img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700" alt="">
-<div class="card-body"><div class="date">МУЗЫКАЛЬНЫЕ СОБЫТИЯ</div><h3>Новости музыкального мира</h3><p>Самые интересные события и новости музыкальной индустрии.</p></div>
-</article>
-
-<article class="card news-card">
-<img src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=700" alt="">
-<div class="card-body"><div class="date">ЦЕРЕМОНИИ</div><h3>На большой сцене</h3><p>Концерты, выступления и незабываемые моменты.</p></div>
-</article>
-
-<article class="card news-card">
-<img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700" alt="">
-<div class="card-body"><div class="date">ПРЕМИЯ</div><h3>История награды</h3><p>Главные моменты музыкальной премии.</p></div>
-</article>
-</div>
-</section>
-
-<section id="gallery">
-<div class="section-top">
-<h2>Фотогалерея</h2>
-<a class="more" href="#gallery">Все фотографии →</a>
-</div>
-
-<div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700" alt=""></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700" alt=""></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700" alt=""></div>
-</div>
-</section>
-
-<section id="video" class="video">
-<div class="section-top"><h2>Видео</h2></div>
-<div class="video-box"><div class="play">▶</div></div>
-<p style="color:#999">Видео церемоний и музыкальных выступлений</p>
-</section>
-
+  <section class="main-photo" id="photo">
+    <img
+      src="IMG_20261212_115100_472.jpg"
+      alt="Золотой граммофон"
+    >
+  </section>
 </main>
 
-<footer>
-<div class="footer-inner">
-<div class="footer-logo"><img src="11621.png" alt="Золотой граммофон"></div>
-<div><p>ЗОЛОТОЙ ГРАММОФОН<br>Независимый информационный проект</p></div>
-<div><p>Главная · О премии · Артисты · Новости</p></div>
-</div>
+<footer class="footer">
+  ЗОЛОТОЙ ГРАММОФОН
 </footer>
 
 </body>
