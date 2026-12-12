@@ -46,7 +46,6 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  perspective: 700px;
 }
 
 .logo img {
@@ -57,16 +56,16 @@ body {
   transform-origin: center;
 }
 
-.logo.spin img {
-  animation: goldenSpin 2s ease-in-out;
+.logo img.rotating {
+  animation: logoRotation 2s ease-in-out;
 }
 
-@keyframes goldenSpin {
+@keyframes logoRotation {
   from {
-    transform: rotateY(0deg);
+    transform: rotate(0deg);
   }
   to {
-    transform: rotateY(360deg);
+    transform: rotate(360deg);
   }
 }
 
@@ -109,7 +108,7 @@ body {
   );
 }
 
-/* РАМКА */
+/* РАМКА ФОТО */
 .photo-frame {
   width: min(100%, 1200px);
   height: calc(100svh - 145px);
@@ -243,24 +242,30 @@ body {
 <body>
 
 <header class="header">
-  <a class="logo" id="logo" href="#">
-    <img src="11621.png" alt="Золотой граммофон">
+
+  <a class="logo" href="#">
+    <img id="logoImage" src="11621.png" alt="Золотой граммофон">
   </a>
 
   <nav class="nav">
     <a href="#main">Главная</a>
   </nav>
+
 </header>
 
 <main id="main">
+
   <section class="hero">
+
     <div class="photo-frame">
       <img
         src="IMG_20261212_115100_472.jpg"
         alt="Золотой граммофон"
       >
     </div>
+
   </section>
+
 </main>
 
 <footer class="footer">
@@ -268,19 +273,25 @@ body {
 </footer>
 
 <script>
-const logo = document.getElementById("logo");
+const logo = document.getElementById("logoImage");
 
 function rotateLogo() {
-  logo.classList.remove("spin");
+  logo.classList.remove("rotating");
+
   void logo.offsetWidth;
-  logo.classList.add("spin");
+
+  logo.classList.add("rotating");
 
   setTimeout(() => {
-    logo.classList.remove("spin");
-  }, 2200);
+    logo.classList.remove("rotating");
+  }, 2100);
 }
 
-setInterval(rotateLogo, 60000);
+/* Первый оборот при открытии сайта */
+rotateLogo();
+
+/* Следующий оборот каждые 5 секунд */
+setInterval(rotateLogo, 5000);
 </script>
 
 </body>
